@@ -13,9 +13,9 @@ function Base.show(io::IO, m::Monomial)
             return x
         else
             if d < 10
-                return join([x, superscripts[d+1]])
+                return join([x, superscripts[d + 1]])
             else
-                return join([x, superscripts[parse.(Int, split(string(d), "")).+1]...])
+                return join([x, superscripts[parse.(Int, split(string(d), "")) .+ 1]...])
             end
         end
     end

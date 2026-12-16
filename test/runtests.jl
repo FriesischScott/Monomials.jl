@@ -1,7 +1,6 @@
 using Test
-
 using Monomials
-
+using Enzyme
 
 @testset "Orders" begin
 
@@ -16,7 +15,7 @@ using Monomials
         @test m[4].α == [1, 1]
         @test m[5].α == [2, 0]
 
-        m = monomials(["x1", "x2"], 2, LexicographicOrder(); include_zero=true)
+        m = monomials(["x1", "x2"], 2, LexicographicOrder(); include_zero = true)
 
         @test length(m) == 6
 
@@ -53,7 +52,7 @@ using Monomials
         @test m[4].α == [1, 1]
         @test m[5].α == [2, 0]
 
-        m = monomials(["x1", "x2"], 2, GradedLexicographicOrder(); include_zero=true)
+        m = monomials(["x1", "x2"], 2, GradedLexicographicOrder(); include_zero = true)
 
         @test length(m) == 6
 
@@ -90,7 +89,7 @@ using Monomials
         @test m[4].α == [1, 1]
         @test m[5].α == [2, 0]
 
-        m = monomials(["x1", "x2"], 2, GradedReverseLexicographicOrder(); include_zero=true)
+        m = monomials(["x1", "x2"], 2, GradedReverseLexicographicOrder(); include_zero = true)
 
         @test length(m) == 6
 
@@ -143,7 +142,7 @@ end
 
 @testset "Evaluation" begin
 
-    m = monomials(["x", "y"], 2, LexicographicOrder(); include_zero=true)
+    m = monomials(["x", "y"], 2, LexicographicOrder(); include_zero = true)
 
     x = [1 2 3; 2 3 1]
 
@@ -185,5 +184,23 @@ end
 
     @testset "Vector{Monomial}-Matrix" begin
         @test m(x) == [1 1 1; 2 3 1; 4 9 1; 1 2 3; 2 6 3; 1 4 9]
+    end
+end
+
+@testset "Enzyme" begin
+    m = monomials(["x", "y"], 2, LexicographicOrder(); include_zero = true)
+    # f = 1 + y + y^2 + x + xy + x^2
+    f(x, m) = sum(m(x))
+
+    @testset "Vector" begin
+        x = [2.0, 3.0]
+        dx, _ = Enzyme.gradient(Reverse, f, x, Const(m))
+        @test dx ≈ [8.0, 9.0]
+    end
+
+    @testset "Matrix" begin
+        x = [2.0 0.0; 3.0 -1.0]
+        dx, _ = Enzyme.gradient(Reverse, f, x, Const(m))
+        @test dx ≈ [8.0 0.0; 9.0 -1.0]
     end
 end
