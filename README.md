@@ -17,7 +17,7 @@ There are no concrete plans to add more features to the package.
 The following returns the monomials  of two variables with a maximum degree of 2 in lexicographic order.
 
 ```julia
-monomials(["x","y"], 2, LexicographicOrder())
+monomials(["x", "y"], 2, LexicographicOrder())
 ```
 
 ```
@@ -32,7 +32,7 @@ monomials(["x","y"], 2, LexicographicOrder())
 it is possible to include the zero-degree monomial by passing the `include_zero=true` option.
 
 ```julia
-m = monomials(["x","y"], 2, LexicographicOrder(); include_zero=true)
+m = monomials(["x", "y"], 2, LexicographicOrder(); include_zero = true)
 ```
 
 ```
@@ -49,7 +49,7 @@ Monomials can be evaluated by passing a `Vector`.
 
 ```julia
     m = Monomial(["x", "y"], [1, 2])
-    m([2, 3])
+m([2, 3])
 ```
 
 For convenience, a single monomial can be evaluated at multiple points by passing a `Matrix`. In this case, the points are expected to be the columns of the given matrix.
